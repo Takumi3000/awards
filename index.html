@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE GREAT AWARDS OF THE YEAR 2026 — Реестр</title>
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --surface: #141419;
+      --surface-hover: #1b1b22;
+      --border: #272730;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-border: rgba(212, 175, 55, 0.4);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Шапка */
+    header {
+      text-align: center;
+      padding: 28px 20px;
+      background: linear-gradient(180deg, #181612 0%, var(--surface) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    .badge-event {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Блок предупреждений */
+    #alerts {
+      display: none;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: #fecaca;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    #alerts ul {
+      margin-top: 6px;
+      padding-left: 20px;
+    }
+
+    /* Сводка / Счетчики */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-1px);
+    }
+
+    .stat-card.active {
+      border-color: var(--gold);
+      background: #1a1814;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Панель управления */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--gold-soft);
+    }
+
+    /* Секции категорий */
+    .category-section {
+      margin-bottom: 28px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-title {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .count-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-index {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #1f1f26;
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .item-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .role-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .role-general  { background: var(--gold-soft);    color: var(--gold);    border: 1px solid var(--gold-border); }
+    .role-title    { background: var(--purple-soft);  color: var(--purple);  border: 1px solid rgba(192,132,252,0.35); }
+    .role-official { background: var(--blue-soft);    color: var(--blue);    border: 1px solid rgba(96,165,250,0.35); }
+    .role-member   { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(52,211,153,0.35); }
+    .role-unknown  { background: var(--danger-soft);  color: var(--danger);  border: 1px solid var(--danger); }
+
+    .empty-box {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Печать на белом листе */
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      header, .stat-card, .item-card { background: #fff !important; border-color: #ccc !important; color: #000 !important; }
+      .item-name, h1, .stat-num { color: #000 !important; }
+      .toolbar, footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-event" id="eventDateBadge">27 декабря 2026 • Бишкек</div>
+      <h1 id="eventTitle">THE GREAT AWARDS OF THE YEAR 2026</h1>
+      <div class="meta" id="eventVenue">Ресторан «АТА» • Единый реестр спонсоров, партнеров и участников</div>
+    </header>
+
+    <div id="alerts"></div>
+
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <div class="toolbar">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Поиск по названию, имени или комментарию..."
+      />
+      <button class="btn" id="copyBtn" type="button">Скопировать списком для чата</button>
+    </div>
+
+    <main id="contentArea"></main>
+
+    <footer>
+      Обновляется командой через GitHub • Проверка дублей и категорий работает автоматически
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. НАСТРОЙКИ МЕРОПРИЯТИЯ
+    // =========================================================================
+    const EVENT_INFO = {
+      title: "THE GREAT AWARDS OF THE YEAR 2026",
+      dateBadge: "27 декабря 2026 • Сбор гостей в 16:00",
+      venue: "Ресторан «АТА», г. Бишкек • Официальный реестр команды"
+    };
+
+    // =========================================================================
+    // 2. ЕДИНЫЙ СПИСОК (РЕДАКТИРОВАТЬ ТОЛЬКО ЗДЕСЬ!)
+    //
+    // Допустимые значения для role:
+    //   "Генеральный спонсор"
+    //   "Титульный спонсор"
+    //   "Официальный партнер"
+    //   "Участник"
+    //
+    // Поле note (комментарий) необязательно — можно писать ответственного,
+    // статус оплаты, логотип и т.д.
+    // =========================================================================
+    const ROSTER = [
+      { name: "Марвей Кей",       role: "Генеральный спонсор", note: "" },
+      { name: "Гульзат Мамытбек", role: "Генеральный спонсор", note: "" },
+      { name: "Хан Тенири",       role: "Официальный партнер", note: "" },
+      { name: "Эсма Клиник",      role: "Официальный партнер", note: "" },
+      { name: "Импульс",          role: "Участник",            note: "" }
+    ];
+
+    // =========================================================================
+    // 3. СИСТЕМНАЯ ЛОГИКА (НЕ МЕНЯТЬ, ЧТОБЫ НИЧЕГО НЕ СЛОМАЛОСЬ)
+    // =========================================================================
+    const CATEGORIES = [
+      { key: "general",  label: "Генеральные спонсоры", singleLabel: "Генеральный спонсор", css: "role-general" },
+      { key: "title",    label: "Титульные спонсоры",   singleLabel: "Титульный спонсор",   css: "role-title" },
+      { key: "official", label: "Официальные партнеры", singleLabel: "Официальный партнер", css: "role-official" },
+      { key: "member",   label: "Участники",            singleLabel: "Участник",            css: "role-member" }
+    ];
+
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function normalizeRole(rawRole) {
+      const val = String(rawRole || "").trim().toLowerCase();
+      if (val.includes("ген") || val === "general") return "general";
+      if (val.includes("титул") || val === "title") return "title";
+      if (val.includes("офиц") || val.includes("партн") || val === "official") return "official";
+      if (val.includes("участ") || val.includes("номинант") || val === "member") return "member";
+      return "unknown";
+    }
+
+    function analyzeData() {
+      const warnings = [];
+      const seenNames = new Map();
+      const normalized = [];
+
+      ROSTER.forEach((item, idx) => {
+        const cleanName = String(item?.name || "").trim();
+        const roleKey = normalizeRole(item?.role);
+        const cleanNote = String(item?.note || "").trim();
+
+        if (!cleanName) {
+          warnings.push(`Строка #${idx + 1} в ROSTER пустая (нет названия).`);
+          return;
+        }
+
+        const lowerName = cleanName.toLowerCase();
+        if (seenNames.has(lowerName)) {
+          warnings.push(`Возможный дубль: «${cleanName}» встречается несколько раз.`);
+        } else {
+          seenNames.set(lowerName, true);
+        }
+
+        if (roleKey === "unknown") {
+          warnings.push(`У записи «${cleanName}» указана неизвестная категория: «${item?.role || "пусто"}».`);
+        }
+
+        normalized.push({
+          name: cleanName,
+          roleKey,
+          rawRole: String(item?.role || "Без категории"),
+          note: cleanNote
+        });
+      });
+
+      return { normalized, warnings };
+    }
+
+    function render() {
+      document.getElementById("eventTitle").textContent = EVENT_INFO.title;
+      document.getElementById("eventDateBadge").textContent = EVENT_INFO.dateBadge;
+      document.getElementById("eventVenue").textContent = EVENT_INFO.venue;
+
+      const { normalized, warnings } = analyzeData();
+
+      // Предупреждения
+      const alertsEl = document.getElementById("alerts");
+      if (warnings.length > 0) {
+        alertsEl.style.display = "block";
+        alertsEl.innerHTML = `<strong>⚠️ Требуется проверка данных (${warnings.length}):</strong><ul>` +
+          warnings.map(w => `<li>${escapeHTML(w)}</li>`).join("") +
+          `</ul>`;
+      } else {
+        alertsEl.style.display = "none";
+      }
+
+      // Счетчики
+      const counts = { all: normalized.length, general: 0, title: 0, official: 0, member: 0, unknown: 0 };
+      normalized.forEach(item => { counts[item.roleKey] = (counts[item.roleKey] || 0) + 1; });
+
+      const statsCards = [
+        { key: "all", label: "Всего в списке", count: counts.all },
+        ...CATEGORIES.map(c => ({ key: c.key, label: c.label, count: counts[c.key] }))
+      ];
+
+      const statsGrid = document.getElementById("statsGrid");
+      statsGrid.innerHTML = statsCards.map(card => `
+        <div class="stat-card ${activeFilter === card.key ? "active" : ""}" data-filter="${card.key}">
+          <div class="stat-num">${card.count}</div>
+          <div class="stat-label">${escapeHTML(card.label)}</div>
+        </div>
+      `).join("");
+
+      statsGrid.querySelectorAll(".stat-card").forEach(el => {
+        el.addEventListener("click", () => {
+          activeFilter = el.getAttribute("data-filter");
+          render();
+        });
+      });
+
+      // Фильтрация по поиску
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = normalized.filter(item => {
+        if (!q) return true;
+        return item.name.toLowerCase().includes(q) || item.note.toLowerCase().includes(q);
+      });
+
+      // Секции
+      const catsToRender = activeFilter === "all"
+        ? CATEGORIES
+        : CATEGORIES.filter(c => c.key === activeFilter);
+
+      let html = "";
+
+      catsToRender.forEach(cat => {
+        const items = filtered.filter(i => i.roleKey === cat.key);
+        html += `
+          <section class="category-section">
+            <div class="category-header">
+              <div class="category-title">
+                <span>${escapeHTML(cat.label)}</span>
+                <span class="count-pill">${items.length}</span>
+              </div>
+            </div>
+            ${items.length === 0
+              ? `<div class="empty-box">В этой категории пока нет записей${q ? " по вашему запросу" : ""}.</div>`
+              : `<div class="cards-grid">
+                  ${items.map((item, i) => `
+                    <div class="item-card">
+                      <div>
+                        <div class="item-top">
+                          <div class="item-name">${escapeHTML(item.name)}</div>
+                          <span class="item-index">#${i + 1}</span>
+                        </div>
+                        ${item.note ? `<div class="item-note" style="margin-top:6px;">${escapeHTML(item.note)}</div>` : ""}
+                      </div>
+                      <span class="role-tag ${cat.css}">${escapeHTML(cat.singleLabel)}</span>
+                    </div>
+                  `).join("")}
+                </div>`
+            }
+          </section>
+        `;
+      });
+
+      // Если есть записи с опечаткой в категории — выводим отдельным блоком
+      const unknownItems = filtered.filter(i => i.roleKey === "unknown");
+      if (unknownItems.length > 0 && activeFilter === "all") {
+        html += `
+          <section class="category-section">
+            <div class="category-header">
+              <div class="category-title" style="color: var(--danger);">
+                <span>Нераспределенные (ошибка в названии роли)</span>
+                <span class="count-pill">${unknownItems.length}</span>
+              </div>
+            </div>
+            <div class="cards-grid">
+              ${unknownItems.map((item, i) => `
+                <div class="item-card" style="border-color: var(--danger);">
+                  <div class="item-top">
+                    <div class="item-name">${escapeHTML(item.name)}</div>
+                    <span class="item-index">#${i + 1}</span>
+                  </div>
+                  <span class="role-tag role-unknown">Указано: ${escapeHTML(item.rawRole)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      document.getElementById("contentArea").innerHTML = html;
+    }
+
+    // Поиск
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    // Копирование списка для мессенджеров
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const { normalized } = analyzeData();
+      const lines = [`🏆 ${EVENT_INFO.title}`, ""];
+
+      CATEGORIES.forEach(cat => {
+        const items = normalized.filter(i => i.roleKey === cat.key);
+        lines.push(`${cat.label.toUpperCase()} (${items.length}):`);
+        if (items.length === 0) {
+          lines.push("— пока нет");
+        } else {
+          items.forEach((item, idx) => {
+            lines.push(`${idx + 1}. ${item.name}${item.note ? ` (${item.note})` : ""}`);
+          });
+        }
+        lines.push("");
+      });
+
+      try {
+        await navigator.clipboard.writeText(lines.join("\n").trim());
+        const btn = document.getElementById("copyBtn");
+        const oldText = btn.textContent;
+        btn.textContent = "Скопировано!";
+        setTimeout(() => { btn.textContent = oldText; }, 2000);
+      } catch (err) {
+        alert("Не удалось скопировать автоматически. Проверьте разрешения браузера.");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
