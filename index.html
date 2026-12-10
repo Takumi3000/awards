@@ -3,197 +3,250 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE GREAT AWARDS OF THE YEAR 2026 — Реестр</title>
+  <title>THE GREAT AWARDS OF THE YEAR 2026 — Реестр команды</title>
   <style>
     :root {
       --bg: #0b0b0e;
       --surface: #141419;
-      --surface-hover: #1b1b22;
-      --border: #272730;
+      --surface-2: #1b1b22;
+      --border: #2a2a35;
       --gold: #d4af37;
+      --gold-light: #f3e5ab;
       --gold-soft: rgba(212, 175, 55, 0.14);
-      --gold-border: rgba(212, 175, 55, 0.4);
+      --gold-border: rgba(212, 175, 55, 0.42);
       --blue: #60a5fa;
       --blue-soft: rgba(96, 165, 250, 0.14);
       --purple: #c084fc;
       --purple-soft: rgba(192, 132, 252, 0.14);
       --emerald: #34d399;
       --emerald-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
       --danger: #f87171;
       --danger-soft: rgba(248, 113, 113, 0.15);
       --text: #f4f4f6;
       --muted: #9ca3af;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 24px 16px 64px;
+      padding: 20px 14px 80px;
     }
 
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1100px; margin: 0 auto; }
 
     /* Шапка */
     header {
-      text-align: center;
-      padding: 28px 20px;
-      background: linear-gradient(180deg, #181612 0%, var(--surface) 100%);
+      background: linear-gradient(180deg, #191610 0%, var(--surface) 100%);
       border: 1px solid var(--gold-border);
       border-radius: 16px;
-      margin-bottom: 20px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
+
+    .header-left { flex: 1 1 320px; }
 
     .badge-event {
       display: inline-block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--gold);
       background: var(--gold-soft);
       border: 1px solid var(--gold-border);
-      padding: 4px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
-      font-size: clamp(22px, 4vw, 32px);
+      font-size: clamp(20px, 3.5vw, 28px);
       font-weight: 800;
-      letter-spacing: 0.5px;
-      color: #ffffff;
-      margin-bottom: 8px;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 6px;
     }
 
-    .meta {
-      color: var(--muted);
+    .meta { color: var(--muted); font-size: 13.5px; }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .sync-pill:hover { border-color: var(--gold); }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+    .sync-pill.synced .sync-dot { background: var(--emerald); }
+    .sync-pill.error .sync-dot { background: var(--danger); }
+
+    /* Панель быстрого добавления */
+    .quick-add-box {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .quick-add-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .quick-add-form {
+      display: grid;
+      grid-template-columns: 2fr 1.4fr 1.6fr 1.1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .quick-add-form { grid-template-columns: 1fr 1fr; }
+      .quick-add-form .btn-primary { grid-column: span 2; }
+      .header-right { align-items: flex-start; }
+    }
+
+    @media (max-width: 520px) {
+      .quick-add-form { grid-template-columns: 1fr; }
+      .quick-add-form .btn-primary { grid-column: span 1; }
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: 9px;
       font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
     }
 
-    /* Блок предупреждений */
-    #alerts {
-      display: none;
-      background: var(--danger-soft);
-      border: 1px solid var(--danger);
-      color: #fecaca;
-      padding: 14px 18px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      font-size: 14px;
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
     }
 
-    #alerts ul {
-      margin-top: 6px;
-      padding-left: 20px;
+    .btn:hover { border-color: var(--gold-border); background: #22222b; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
+      border: none;
+      color: #0b0b0e;
+      font-weight: 700;
     }
 
-    /* Сводка / Счетчики */
+    .btn-primary:hover { filter: brightness(1.07); }
+
+    .btn-gold-outline {
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    .btn-danger {
+      border-color: rgba(248, 113, 113, 0.4);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover { background: var(--danger-soft); }
+
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 7px; }
+
+    /* Счетчики */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 12px 15px;
       cursor: pointer;
       transition: border-color 0.2s, transform 0.15s;
     }
 
-    .stat-card:hover {
-      border-color: var(--gold-border);
-      transform: translateY(-1px);
-    }
+    .stat-card:hover { border-color: var(--gold-border); transform: translateY(-1px); }
+    .stat-card.active { border-color: var(--gold); background: #1a1813; }
 
-    .stat-card.active {
-      border-color: var(--gold);
-      background: #1a1814;
-    }
+    .stat-num { font-size: 24px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .stat-label { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
 
-    .stat-num {
-      font-size: 26px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* Панель управления */
+    /* Тулбар */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 10px;
+      margin-bottom: 22px;
+      align-items: center;
     }
 
-    .search-input {
-      flex: 1 1 260px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 15px;
-      outline: none;
-    }
+    .search-wrap { flex: 1 1 240px; }
 
-    .search-input:focus {
-      border-color: var(--gold);
-    }
-
-    .btn {
-      background: var(--surface);
-      border: 1px solid var(--gold-border);
-      color: var(--gold);
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-      white-space: nowrap;
-    }
-
-    .btn:hover {
-      background: var(--gold-soft);
-    }
-
-    /* Секции категорий */
-    .category-section {
-      margin-bottom: 28px;
-    }
+    /* Секции */
+    .category-section { margin-bottom: 28px; }
 
     .category-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 10px;
+      padding-bottom: 9px;
       margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
     .category-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -201,18 +254,18 @@
     }
 
     .count-pill {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       padding: 2px 10px;
       border-radius: 999px;
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--muted);
+      color: var(--gold-light);
     }
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 12px;
     }
 
@@ -220,48 +273,60 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      transition: border-color 0.2s;
     }
+
+    .item-card:hover { border-color: #3f3f4e; }
 
     .item-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #fff;
+      word-break: break-word;
     }
 
     .item-index {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
-      background: #1f1f26;
+      background: var(--surface-2);
       padding: 2px 8px;
       border-radius: 6px;
       flex-shrink: 0;
     }
 
-    .item-name {
-      font-size: 17px;
-      font-weight: 700;
-      color: #ffffff;
-      word-break: break-word;
-    }
-
     .item-note {
       font-size: 13px;
-      color: var(--muted);
+      color: #cbd5e1;
+      margin-top: 6px;
+      background: rgba(255,255,255,0.03);
+      padding: 6px 9px;
+      border-radius: 6px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
     }
 
     .role-tag {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
     }
 
@@ -269,7 +334,27 @@
     .role-title    { background: var(--purple-soft);  color: var(--purple);  border: 1px solid rgba(192,132,252,0.35); }
     .role-official { background: var(--blue-soft);    color: var(--blue);    border: 1px solid rgba(96,165,250,0.35); }
     .role-member   { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(52,211,153,0.35); }
-    .role-unknown  { background: var(--danger-soft);  color: var(--danger);  border: 1px solid var(--danger); }
+
+    .status-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .status-confirmed { background: var(--emerald-soft); color: var(--emerald); }
+    .status-pending   { background: var(--amber-soft);   color: var(--amber); }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .order-btns { display: flex; gap: 4px; }
 
     .empty-box {
       background: var(--surface);
@@ -277,97 +362,282 @@
       border-radius: 12px;
       padding: 18px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13.5px;
       text-align: center;
     }
 
-    footer {
-      margin-top: 40px;
-      text-align: center;
-      font-size: 12px;
+    /* Модальные окна */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      font-size: 19px;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--muted);
+      margin-bottom: 5px;
     }
 
-    /* Печать на белом листе */
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .help-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #d1d5db;
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .help-box code {
+      background: #0b0b0e;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--gold);
+    }
+
+    /* Всплывающее уведомление + Undo */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1f1f28;
+      border: 1px solid var(--gold-border);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 200;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .toast.show { display: flex; }
+
     @media print {
       body { background: #fff; color: #000; padding: 0; }
       header, .stat-card, .item-card { background: #fff !important; border-color: #ccc !important; color: #000 !important; }
       .item-name, h1, .stat-num { color: #000 !important; }
-      .toolbar, footer { display: none; }
+      .quick-add-box, .toolbar, .card-actions, .sync-pill, .toast { display: none !important; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="badge-event" id="eventDateBadge">27 декабря 2026 • Бишкек</div>
-      <h1 id="eventTitle">THE GREAT AWARDS OF THE YEAR 2026</h1>
-      <div class="meta" id="eventVenue">Ресторан «АТА» • Единый реестр спонсоров, партнеров и участников</div>
+      <div class="header-left">
+        <div class="badge-event">27 декабря 2026 • Сбор гостей в 16:00</div>
+        <h1>THE GREAT AWARDS OF THE YEAR 2026</h1>
+        <div class="meta">Ресторан «ASMAN», г. Бишкек • Единый реестр спонсоров, партнеров и участников</div>
+      </div>
+      <div class="header-right">
+        <button type="button" class="sync-pill" id="syncStatusBtn" title="Настроить общую синхронизацию для команды">
+          <span class="sync-dot"></span>
+          <span id="syncStatusText">Локальный режим (нажмите для настройки команды)</span>
+        </button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="refreshBtn" title="Загрузить свежие данные">🔄 Обновить</button>
+          <button type="button" class="btn btn-sm" id="undoBtn" disabled>↩️ Отменить</button>
+        </div>
+      </div>
     </header>
 
-    <div id="alerts"></div>
+    <!-- Быстрое добавление прямо на сайте -->
+    <section class="quick-add-box">
+      <div class="quick-add-title">+ Добавить участника или спонсора</div>
+      <form class="quick-add-form" id="quickAddForm">
+        <input type="text" id="addName" placeholder="Название компании или ФИО..." required />
+        <select id="addRole">
+          <option value="general">Генеральный спонсор</option>
+          <option value="title">Титульный спонсор</option>
+          <option value="official">Официальный партнер</option>
+          <option value="member" selected>Участник</option>
+        </select>
+        <input type="text" id="addNote" placeholder="Комментарий / номинация / стол..." />
+        <select id="addStatus">
+          <option value="confirmed">Подтвержден</option>
+          <option value="pending">В процессе / бронь</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Добавить</button>
+      </form>
+    </section>
 
+    <!-- Счетчики-фильтры -->
     <div class="stats-grid" id="statsGrid"></div>
 
+    <!-- Поиск и экспорт -->
     <div class="toolbar">
-      <input
-        type="text"
-        id="searchInput"
-        class="search-input"
-        placeholder="Поиск по названию, имени или комментарию..."
-      />
-      <button class="btn" id="copyBtn" type="button">Скопировать списком для чата</button>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Поиск по названию, ФИО или комментарию..." />
+      </div>
+      <button type="button" class="btn btn-gold-outline" id="copyChatBtn">📋 Скопировать для чата</button>
+      <button type="button" class="btn" id="exportJsonBtn">💾 Бэкап (.json)</button>
+      <label class="btn" style="cursor:pointer;">
+        📂 Загрузить бэкап
+        <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+      </label>
     </div>
 
+    <!-- Основной список -->
     <main id="contentArea"></main>
+  </div>
 
-    <footer>
-      Обновляется командой через GitHub • Проверка дублей и категорий работает автоматически
-    </footer>
+  <!-- Модальное окно редактирования -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <h2>Редактировать запись</h2>
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label for="editName">Название компании или ФИО</label>
+          <input type="text" id="editName" required />
+        </div>
+        <div class="form-group">
+          <label for="editRole">Категория / Статус участия</label>
+          <select id="editRole">
+            <option value="general">Генеральный спонсор</option>
+            <option value="title">Титульный спонсор</option>
+            <option value="official">Официальный партнер</option>
+            <option value="member">Участник</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editStatus">Статус договоренности / оплаты</label>
+          <select id="editStatus">
+            <option value="confirmed">Подтвержден / Оплачено</option>
+            <option value="pending">В процессе / Бронь</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editNote">Комментарий (номинация, ответственный, логотип, стол)</label>
+          <textarea id="editNote" rows="3" placeholder="Например: Номинация «Бренд года», логотип получен"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" id="closeEditModalBtn">Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно настройки общей базы GitHub -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal">
+      <h2>Общая база для команды (GitHub Sync)</h2>
+      <div class="help-box">
+        Чтобы изменения, которые вы делаете на сайте, сразу появлялись у всей команды, привяжите этот репозиторий GitHub (делается 1 раз на каждом устройстве):<br><br>
+        1. Откройте на GitHub: <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.<br>
+        2. Создайте токен, выберите ваш репозиторий и дайте право <code>Contents: Read and write</code>.<br>
+        3. Вставьте токен ниже и нажмите <strong>Подключить</strong>.
+      </div>
+      <form id="syncForm">
+        <div class="form-group">
+          <label for="ghOwner">Владелец GitHub (логин или организация)</label>
+          <input type="text" id="ghOwner" placeholder="например: nd-production" required />
+        </div>
+        <div class="form-group">
+          <label for="ghRepo">Название репозитория</label>
+          <input type="text" id="ghRepo" placeholder="например: great-awards-2026" required />
+        </div>
+        <div class="form-group">
+          <label for="ghBranch">Ветка (обычно main)</label>
+          <input type="text" id="ghBranch" value="main" required />
+        </div>
+        <div class="form-group">
+          <label for="ghToken">GitHub Token (хранится только в вашем браузере)</label>
+          <input type="password" id="ghToken" placeholder="github_pat_..." required />
+        </div>
+        <div class="modal-footer" style="justify-content: space-between;">
+          <button type="button" class="btn btn-danger btn-sm" id="disconnectGhBtn">Отключить синхронизацию</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn" id="closeSyncModalBtn">Закрыть</button>
+            <button type="submit" class="btn btn-primary">Подключить</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление -->
+  <div class="toast" id="toast">
+    <span id="toastText">Готово</span>
+    <button type="button" class="btn btn-sm btn-gold-outline" id="toastUndoBtn" style="display:none;">Отменить</button>
   </div>
 
   <script>
     // =========================================================================
-    // 1. НАСТРОЙКИ МЕРОПРИЯТИЯ
+    // КОНФИГУРАЦИЯ И НАЧАЛЬНЫЕ ДАННЫЕ
     // =========================================================================
-    const EVENT_INFO = {
-      title: "THE GREAT AWARDS OF THE YEAR 2026",
-      dateBadge: "27 декабря 2026 • Сбор гостей в 16:00",
-      venue: "Ресторан «АТА», г. Бишкек • Официальный реестр команды"
-    };
+    const STORAGE_KEY = "tga2026_roster_v2";
+    const GH_CONFIG_KEY = "tga2026_gh_config_v1";
+    const DATA_FILE_PATH = "data.json";
 
-    // =========================================================================
-    // 2. ЕДИНЫЙ СПИСОК (РЕДАКТИРОВАТЬ ТОЛЬКО ЗДЕСЬ!)
-    //
-    // Допустимые значения для role:
-    //   "Генеральный спонсор"
-    //   "Титульный спонсор"
-    //   "Официальный партнер"
-    //   "Участник"
-    //
-    // Поле note (комментарий) необязательно — можно писать ответственного,
-    // статус оплаты, логотип и т.д.
-    // =========================================================================
-    const ROSTER = [
-      { name: "Марвей Кей",       role: "Генеральный спонсор", note: "" },
-      { name: "Гульзат Мамытбек", role: "Генеральный спонсор", note: "" },
-      { name: "Хан Тенири",       role: "Официальный партнер", note: "" },
-      { name: "Эсма Клиник",      role: "Официальный партнер", note: "" },
-      { name: "Импульс",          role: "Участник",            note: "" }
-    ];
-
-    // =========================================================================
-    // 3. СИСТЕМНАЯ ЛОГИКА (НЕ МЕНЯТЬ, ЧТОБЫ НИЧЕГО НЕ СЛОМАЛОСЬ)
-    // =========================================================================
     const CATEGORIES = [
-      { key: "general",  label: "Генеральные спонсоры", singleLabel: "Генеральный спонсор", css: "role-general" },
-      { key: "title",    label: "Титульные спонсоры",   singleLabel: "Титульный спонсор",   css: "role-title" },
-      { key: "official", label: "Официальные партнеры", singleLabel: "Официальный партнер", css: "role-official" },
-      { key: "member",   label: "Участники",            singleLabel: "Участник",            css: "role-member" }
+      { key: "general",  label: "Генеральные спонсоры", single: "Генеральный спонсор", css: "role-general" },
+      { key: "title",    label: "Титульные спонсоры",   single: "Титульный спонсор",   css: "role-title" },
+      { key: "official", label: "Официальные партнеры", single: "Официальный партнер", css: "role-official" },
+      { key: "member",   label: "Участники",            single: "Участник",            css: "role-member" }
     ];
 
+    const DEFAULT_ITEMS = [
+      { id: "init_1", name: "Марвей Кей",       role: "general",  status: "confirmed", note: "" },
+      { id: "init_2", name: "Гульзат Мамытбек", role: "general",  status: "confirmed", note: "" },
+      { id: "init_3", name: "Хан Тенири",       role: "official", status: "confirmed", note: "" },
+      { id: "init_4", name: "Эсма Клиник",      role: "official", status: "confirmed", note: "" },
+      { id: "init_5", name: "Импульс",          role: "member",   status: "confirmed", note: "" }
+    ];
+
+    let items = [];
+    let undoStack = [];
     let activeFilter = "all";
     let searchQuery = "";
+    let toastTimer = null;
+    let isSavingToGitHub = false;
+
+    // =========================================================================
+    // УТИЛИТЫ (UTF-8 Base64, экранирование, ID)
+    // =========================================================================
+    function generateId() {
+      return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+    }
 
     function escapeHTML(str) {
       return String(str ?? "")
@@ -378,167 +648,458 @@
         .replace(/'/g, "&#039;");
     }
 
-    function normalizeRole(rawRole) {
-      const val = String(rawRole || "").trim().toLowerCase();
-      if (val.includes("ген") || val === "general") return "general";
-      if (val.includes("титул") || val === "title") return "title";
-      if (val.includes("офиц") || val.includes("партн") || val === "official") return "official";
-      if (val.includes("участ") || val.includes("номинант") || val === "member") return "member";
-      return "unknown";
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = "";
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
     }
 
-    function analyzeData() {
-      const warnings = [];
-      const seenNames = new Map();
-      const normalized = [];
+    function base64ToUtf8(b64) {
+      const clean = b64.replace(/\s/g, "");
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
 
-      ROSTER.forEach((item, idx) => {
-        const cleanName = String(item?.name || "").trim();
-        const roleKey = normalizeRole(item?.role);
-        const cleanNote = String(item?.note || "").trim();
+    function showToast(message, canUndo = false) {
+      const toast = document.getElementById("toast");
+      const text = document.getElementById("toastText");
+      const undoBtn = document.getElementById("toastUndoBtn");
 
-        if (!cleanName) {
-          warnings.push(`Строка #${idx + 1} в ROSTER пустая (нет названия).`);
+      text.textContent = message;
+      undoBtn.style.display = canUndo && undoStack.length > 0 ? "inline-flex" : "none";
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 6000);
+    }
+
+    // =========================================================================
+    // РАБОТА С ХРАНИЛИЩЕМ И GITHUB API
+    // =========================================================================
+    function getGhConfig() {
+      try {
+        const raw = localStorage.getItem(GH_CONFIG_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+
+      // Автоопределение owner/repo из URL *.github.io/repo
+      const host = window.location.hostname;
+      const pathParts = window.location.pathname.split("/").filter(Boolean);
+      if (host.endsWith(".github.io")) {
+        return {
+          owner: host.replace(".github.io", ""),
+          repo: pathParts[0] || "",
+          branch: "main",
+          token: ""
+        };
+      }
+      return { owner: "", repo: "", branch: "main", token: "" };
+    }
+
+    function setSyncBadge(state, text) {
+      const btn = document.getElementById("syncStatusBtn");
+      const label = document.getElementById("syncStatusText");
+      btn.classList.remove("synced", "error");
+      if (state === "synced") btn.classList.add("synced");
+      if (state === "error") btn.classList.add("error");
+      label.textContent = text;
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      document.getElementById("undoBtn").disabled = undoStack.length === 0;
+    }
+
+    function pushUndoState() {
+      undoStack.push(JSON.stringify(items));
+      if (undoStack.length > 20) undoStack.shift();
+      document.getElementById("undoBtn").disabled = false;
+    }
+
+    function undoLastAction() {
+      if (undoStack.length === 0) return;
+      items = JSON.parse(undoStack.pop());
+      saveLocal();
+      render();
+      syncPushToGitHub("Отмена последнего действия");
+      showToast("Действие отменено");
+    }
+
+    async function syncPullFromGitHub(silent = false) {
+      const cfg = getGhConfig();
+
+      // 1. Если настроен токен — читаем напрямую через GitHub API (мгновенно, без кэша CDN)
+      if (cfg.owner && cfg.repo && cfg.token) {
+        try {
+          setSyncBadge("", "Загрузка из GitHub...");
+          const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${DATA_FILE_PATH}?ref=${encodeURIComponent(cfg.branch || "main")}&t=${Date.now()}`;
+          const res = await fetch(url, {
+            headers: {
+              "Authorization": `Bearer ${cfg.token}`,
+              "Accept": "application/vnd.github+json"
+            }
+          });
+
+          if (res.status === 404) {
+            // Файл data.json еще не создан — создадим его из текущих данных
+            await syncPushToGitHub("Инициализация базы реестра");
+            return;
+          }
+
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+          const fileData = await res.json();
+          const parsed = JSON.parse(base64ToUtf8(fileData.content));
+          if (Array.isArray(parsed.items)) {
+            items = parsed.items;
+            saveLocal();
+            render();
+          }
+          const timeStr = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+          setSyncBadge("synced", `Синхронизировано с GitHub (${timeStr})`);
+          if (!silent) showToast("Актуальный список загружен из GitHub");
+          return;
+        } catch (err) {
+          setSyncBadge("error", "Ошибка связи с GitHub (нажмите для проверки)");
+          if (!silent) showToast("Не удалось загрузить из GitHub: " + err.message);
           return;
         }
-
-        const lowerName = cleanName.toLowerCase();
-        if (seenNames.has(lowerName)) {
-          warnings.push(`Возможный дубль: «${cleanName}» встречается несколько раз.`);
-        } else {
-          seenNames.set(lowerName, true);
-        }
-
-        if (roleKey === "unknown") {
-          warnings.push(`У записи «${cleanName}» указана неизвестная категория: «${item?.role || "пусто"}».`);
-        }
-
-        normalized.push({
-          name: cleanName,
-          roleKey,
-          rawRole: String(item?.role || "Без категории"),
-          note: cleanNote
-        });
-      });
-
-      return { normalized, warnings };
-    }
-
-    function render() {
-      document.getElementById("eventTitle").textContent = EVENT_INFO.title;
-      document.getElementById("eventDateBadge").textContent = EVENT_INFO.dateBadge;
-      document.getElementById("eventVenue").textContent = EVENT_INFO.venue;
-
-      const { normalized, warnings } = analyzeData();
-
-      // Предупреждения
-      const alertsEl = document.getElementById("alerts");
-      if (warnings.length > 0) {
-        alertsEl.style.display = "block";
-        alertsEl.innerHTML = `<strong>⚠️ Требуется проверка данных (${warnings.length}):</strong><ul>` +
-          warnings.map(w => `<li>${escapeHTML(w)}</li>`).join("") +
-          `</ul>`;
-      } else {
-        alertsEl.style.display = "none";
       }
 
-      // Счетчики
-      const counts = { all: normalized.length, general: 0, title: 0, official: 0, member: 0, unknown: 0 };
-      normalized.forEach(item => { counts[item.roleKey] = (counts[item.roleKey] || 0) + 1; });
+      // 2. Если токен не введен, но сайт открыт на GitHub Pages — пробуем прочитать публичный data.json
+      if (window.location.protocol.startsWith("http")) {
+        try {
+          const res = await fetch(`./${DATA_FILE_PATH}?t=${Date.now()}`);
+          if (res.ok) {
+            const parsed = await res.json();
+            if (Array.isArray(parsed.items)) {
+              items = parsed.items;
+              saveLocal();
+              render();
+              setSyncBadge("synced", "Режим просмотра общей базы (нажмите для правки)");
+              return;
+            }
+          }
+        } catch (e) {}
+      }
 
-      const statsCards = [
+      setSyncBadge("", "Локальный режим (нажмите для настройки команды)");
+    }
+
+    async function syncPushToGitHub(commitMsg = "Обновление реестра с сайта") {
+      const cfg = getGhConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) return;
+
+      if (isSavingToGitHub) return;
+      isSavingToGitHub = true;
+      setSyncBadge("", "Сохранение в GitHub...");
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${DATA_FILE_PATH}`;
+        const branch = cfg.branch || "main";
+
+        // Получаем актуальный SHA файла перед записью
+        let currentSha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, {
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          currentSha = existing.sha;
+        } else if (getRes.status !== 404) {
+          throw new Error(`Ошибка проверки файла (${getRes.status})`);
+        }
+
+        const payloadObj = {
+          event: "THE GREAT AWARDS OF THE YEAR 2026",
+          updatedAt: new Date().toISOString(),
+          items: items
+        };
+
+        const body = {
+          message: commitMsg,
+          content: utf8ToBase64(JSON.stringify(payloadObj, null, 2)),
+          branch: branch
+        };
+        if (currentSha) body.sha = currentSha;
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) {
+          const errJson = await putRes.json().catch(() => ({}));
+          throw new Error(errJson.message || `HTTP ${putRes.status}`);
+        }
+
+        const timeStr = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+        setSyncBadge("synced", `Сохранено в GitHub (${timeStr})`);
+      } catch (err) {
+        setSyncBadge("error", "Ошибка сохранения в GitHub (нажмите)");
+        showToast("Ошибка GitHub: " + err.message);
+      } finally {
+        isSavingToGitHub = false;
+      }
+    }
+
+    function commitChange(toastMessage, canUndo = true) {
+      saveLocal();
+      render();
+      showToast(toastMessage, canUndo);
+      syncPushToGitHub(toastMessage);
+    }
+
+    // =========================================================================
+    // ОПЕРАЦИИ РЕДАКТИРОВАНИЯ (CRUD)
+    // =========================================================================
+    function addItem(name, role, note, status) {
+      const cleanName = name.trim();
+      if (!cleanName) return;
+
+      const duplicate = items.find(i => i.name.trim().toLowerCase() === cleanName.toLowerCase());
+      if (duplicate) {
+        const catObj = CATEGORIES.find(c => c.key === duplicate.role);
+        const ok = confirm(`«${duplicate.name}» уже есть в категории «${catObj ? catObj.single : ""}». Всё равно добавить дубль?`);
+        if (!ok) return;
+      }
+
+      pushUndoState();
+      items.push({
+        id: generateId(),
+        name: cleanName,
+        role: role,
+        status: status || "confirmed",
+        note: (note || "").trim()
+      });
+
+      commitChange(`Добавлено: ${cleanName}`);
+    }
+
+    function openEditModal(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+
+      document.getElementById("editId").value = item.id;
+      document.getElementById("editName").value = item.name;
+      document.getElementById("editRole").value = item.role;
+      document.getElementById("editStatus").value = item.status || "confirmed";
+      document.getElementById("editNote").value = item.note || "";
+
+      document.getElementById("editModal").classList.add("open");
+      document.getElementById("editName").focus();
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").classList.remove("open");
+    }
+
+    function deleteItem(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+
+      if (!confirm(`Удалить «${item.name}» из списка?`)) return;
+
+      pushUndoState();
+      items = items.filter(i => i.id !== id);
+      commitChange(`Удалено: ${item.name}`, true);
+    }
+
+    function moveItem(id, direction) {
+      const target = items.find(i => i.id === id);
+      if (!target) return;
+
+      // Индексы всех элементов этой же категории в общем массиве
+      const sameCatIndices = [];
+      items.forEach((el, idx) => {
+        if (el.role === target.role) sameCatIndices.push(idx);
+      });
+
+      const posInCat = sameCatIndices.findIndex(idx => items[idx].id === id);
+      const swapPosInCat = posInCat + direction;
+      if (swapPosInCat < 0 || swapPosInCat >= sameCatIndices.length) return;
+
+      const idxA = sameCatIndices[posInCat];
+      const idxB = sameCatIndices[swapPosInCat];
+
+      pushUndoState();
+      const temp = items[idxA];
+      items[idxA] = items[idxB];
+      items[idxB] = temp;
+
+      commitChange("Порядок обновлен", true);
+    }
+
+    // =========================================================================
+    // ОТРИСОВКА ИНТЕРФЕЙСА
+    // =========================================================================
+    function render() {
+      // Счетчики
+      const counts = { all: items.length };
+      CATEGORIES.forEach(c => { counts[c.key] = 0; });
+      items.forEach(i => { counts[i.role] = (counts[i.role] || 0) + 1; });
+
+      const statsData = [
         { key: "all", label: "Всего в списке", count: counts.all },
         ...CATEGORIES.map(c => ({ key: c.key, label: c.label, count: counts[c.key] }))
       ];
 
       const statsGrid = document.getElementById("statsGrid");
-      statsGrid.innerHTML = statsCards.map(card => `
-        <div class="stat-card ${activeFilter === card.key ? "active" : ""}" data-filter="${card.key}">
-          <div class="stat-num">${card.count}</div>
-          <div class="stat-label">${escapeHTML(card.label)}</div>
+      statsGrid.innerHTML = statsData.map(s => `
+        <div class="stat-card ${activeFilter === s.key ? "active" : ""}" data-filter="${s.key}">
+          <div class="stat-num">${s.count}</div>
+          <div class="stat-label">${escapeHTML(s.label)}</div>
         </div>
       `).join("");
 
-      statsGrid.querySelectorAll(".stat-card").forEach(el => {
-        el.addEventListener("click", () => {
-          activeFilter = el.getAttribute("data-filter");
+      statsGrid.querySelectorAll(".stat-card").forEach(card => {
+        card.addEventListener("click", () => {
+          activeFilter = card.getAttribute("data-filter");
           render();
         });
       });
 
-      // Фильтрация по поиску
+      // Поиск
       const q = searchQuery.trim().toLowerCase();
-      const filtered = normalized.filter(item => {
+      const filtered = items.filter(i => {
         if (!q) return true;
-        return item.name.toLowerCase().includes(q) || item.note.toLowerCase().includes(q);
+        return i.name.toLowerCase().includes(q) || (i.note || "").toLowerCase().includes(q);
       });
 
-      // Секции
-      const catsToRender = activeFilter === "all"
+      // Секции категорий
+      const visibleCategories = activeFilter === "all"
         ? CATEGORIES
         : CATEGORIES.filter(c => c.key === activeFilter);
 
-      let html = "";
-
-      catsToRender.forEach(cat => {
-        const items = filtered.filter(i => i.roleKey === cat.key);
-        html += `
+      const contentArea = document.getElementById("contentArea");
+      contentArea.innerHTML = visibleCategories.map(cat => {
+        const catItems = filtered.filter(i => i.role === cat.key);
+        return `
           <section class="category-section">
             <div class="category-header">
               <div class="category-title">
                 <span>${escapeHTML(cat.label)}</span>
-                <span class="count-pill">${items.length}</span>
+                <span class="count-pill">${catItems.length}</span>
               </div>
             </div>
-            ${items.length === 0
-              ? `<div class="empty-box">В этой категории пока нет записей${q ? " по вашему запросу" : ""}.</div>`
+            ${catItems.length === 0
+              ? `<div class="empty-box">В этой категории пока пусто${q ? " по вашему запросу" : ""}.</div>`
               : `<div class="cards-grid">
-                  ${items.map((item, i) => `
+                  ${catItems.map((item, index) => `
                     <div class="item-card">
                       <div>
                         <div class="item-top">
                           <div class="item-name">${escapeHTML(item.name)}</div>
-                          <span class="item-index">#${i + 1}</span>
+                          <span class="item-index">#${index + 1}</span>
                         </div>
-                        ${item.note ? `<div class="item-note" style="margin-top:6px;">${escapeHTML(item.note)}</div>` : ""}
+                        ${item.note ? `<div class="item-note">${escapeHTML(item.note)}</div>` : ""}
                       </div>
-                      <span class="role-tag ${cat.css}">${escapeHTML(cat.singleLabel)}</span>
+
+                      <div>
+                        <div class="badges-row" style="margin-bottom: 10px;">
+                          <span class="role-tag ${cat.css}">${escapeHTML(cat.single)}</span>
+                          <span class="status-tag ${item.status === "pending" ? "status-pending" : "status-confirmed"}">
+                            ${item.status === "pending" ? "⏳ В процессе" : "✅ Подтвержден"}
+                          </span>
+                        </div>
+
+                        <div class="card-actions">
+                          <div class="order-btns">
+                            <button type="button" class="btn btn-sm" data-action="up" data-id="${item.id}" title="Поднять выше" ${index === 0 ? "disabled" : ""}>↑</button>
+                            <button type="button" class="btn btn-sm" data-action="down" data-id="${item.id}" title="Опустить ниже" ${index === catItems.length - 1 ? "disabled" : ""}>↓</button>
+                          </div>
+                          <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-sm btn-gold-outline" data-action="edit" data-id="${item.id}">✏️ Изменить</button>
+                            <button type="button" class="btn btn-sm btn-danger" data-action="delete" data-id="${item.id}" title="Удалить">🗑️</button>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   `).join("")}
                 </div>`
             }
           </section>
         `;
-      });
-
-      // Если есть записи с опечаткой в категории — выводим отдельным блоком
-      const unknownItems = filtered.filter(i => i.roleKey === "unknown");
-      if (unknownItems.length > 0 && activeFilter === "all") {
-        html += `
-          <section class="category-section">
-            <div class="category-header">
-              <div class="category-title" style="color: var(--danger);">
-                <span>Нераспределенные (ошибка в названии роли)</span>
-                <span class="count-pill">${unknownItems.length}</span>
-              </div>
-            </div>
-            <div class="cards-grid">
-              ${unknownItems.map((item, i) => `
-                <div class="item-card" style="border-color: var(--danger);">
-                  <div class="item-top">
-                    <div class="item-name">${escapeHTML(item.name)}</div>
-                    <span class="item-index">#${i + 1}</span>
-                  </div>
-                  <span class="role-tag role-unknown">Указано: ${escapeHTML(item.rawRole)}</span>
-                </div>
-              `).join("")}
-            </div>
-          </section>
-        `;
-      }
-
-      document.getElementById("contentArea").innerHTML = html;
+      }).join("");
     }
+
+    // =========================================================================
+    // СОБЫТИЯ ИНТЕРФЕЙСА
+    // =========================================================================
+    document.getElementById("quickAddForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("addName");
+      const roleInput = document.getElementById("addRole");
+      const noteInput = document.getElementById("addNote");
+      const statusInput = document.getElementById("addStatus");
+
+      addItem(nameInput.value, roleInput.value, noteInput.value, statusInput.value);
+      nameInput.value = "";
+      noteInput.value = "";
+      nameInput.focus();
+    });
+
+    document.getElementById("contentArea").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+
+      const action = btn.getAttribute("data-action");
+      const id = btn.getAttribute("data-id");
+
+      if (action === "edit") openEditModal(id);
+      if (action === "delete") deleteItem(id);
+      if (action === "up") moveItem(id, -1);
+      if (action === "down") moveItem(id, 1);
+    });
+
+    document.getElementById("editForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("editId").value;
+      const newName = document.getElementById("editName").value.trim();
+      const newRole = document.getElementById("editRole").value;
+      const newStatus = document.getElementById("editStatus").value;
+      const newNote = document.getElementById("editNote").value.trim();
+
+      if (!newName) return;
+
+      const idx = items.findIndex(i => i.id === id);
+      if (idx === -1) return;
+
+      pushUndoState();
+      items[idx] = {
+        ...items[idx],
+        name: newName,
+        role: newRole,
+        status: newStatus,
+        note: newNote
+      };
+
+      closeEditModal();
+      commitChange(`Сохранено: ${newName}`, true);
+    });
+
+    document.getElementById("closeEditModalBtn").addEventListener("click", closeEditModal);
+    document.getElementById("editModal").addEventListener("click", (e) => {
+      if (e.target.id === "editModal") closeEditModal();
+    });
 
     // Поиск
     document.getElementById("searchInput").addEventListener("input", (e) => {
@@ -546,19 +1107,28 @@
       render();
     });
 
-    // Копирование списка для мессенджеров
-    document.getElementById("copyBtn").addEventListener("click", async () => {
-      const { normalized } = analyzeData();
-      const lines = [`🏆 ${EVENT_INFO.title}`, ""];
+    // Отмена (Undo)
+    document.getElementById("undoBtn").addEventListener("click", undoLastAction);
+    document.getElementById("toastUndoBtn").addEventListener("click", undoLastAction);
 
+    // Кнопка обновления
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      syncPullFromGitHub(false);
+    });
+
+    // Копировать списком для чата
+    document.getElementById("copyChatBtn").addEventListener("click", async () => {
+      const lines = ["🏆 THE GREAT AWARDS OF THE YEAR 2026", ""];
       CATEGORIES.forEach(cat => {
-        const items = normalized.filter(i => i.roleKey === cat.key);
-        lines.push(`${cat.label.toUpperCase()} (${items.length}):`);
-        if (items.length === 0) {
+        const list = items.filter(i => i.role === cat.key);
+        lines.push(`${cat.label.toUpperCase()} (${list.length}):`);
+        if (list.length === 0) {
           lines.push("— пока нет");
         } else {
-          items.forEach((item, idx) => {
-            lines.push(`${idx + 1}. ${item.name}${item.note ? ` (${item.note})` : ""}`);
+          list.forEach((item, idx) => {
+            const st = item.status === "pending" ? " [в процессе]" : "";
+            const nt = item.note ? ` (${item.note})` : "";
+            lines.push(`${idx + 1}. ${item.name}${nt}${st}`);
           });
         }
         lines.push("");
@@ -566,16 +1136,111 @@
 
       try {
         await navigator.clipboard.writeText(lines.join("\n").trim());
-        const btn = document.getElementById("copyBtn");
-        const oldText = btn.textContent;
-        btn.textContent = "Скопировано!";
-        setTimeout(() => { btn.textContent = oldText; }, 2000);
-      } catch (err) {
-        alert("Не удалось скопировать автоматически. Проверьте разрешения браузера.");
+        showToast("Список скопирован в буфер обмена!");
+      } catch (e) {
+        showToast("Не удалось скопировать автоматически");
       }
     });
 
-    render();
+    // Экспорт и импорт JSON-бэкапа
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ updatedAt: new Date().toISOString(), items }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `great-awards-2026-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Резервная копия скачана");
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const imported = Array.isArray(parsed) ? parsed : parsed.items;
+          if (!Array.isArray(imported)) throw new Error("Неверный формат файла");
+          pushUndoState();
+          items = imported;
+          commitChange(`Загружено записей из файла: ${items.length}`, true);
+        } catch (err) {
+          alert("Ошибка чтения файла: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // Настройка GitHub Sync
+    document.getElementById("syncStatusBtn").addEventListener("click", () => {
+      const cfg = getGhConfig();
+      document.getElementById("ghOwner").value = cfg.owner || "";
+      document.getElementById("ghRepo").value = cfg.repo || "";
+      document.getElementById("ghBranch").value = cfg.branch || "main";
+      document.getElementById("ghToken").value = cfg.token || "";
+      document.getElementById("syncModal").classList.add("open");
+    });
+
+    document.getElementById("closeSyncModalBtn").addEventListener("click", () => {
+      document.getElementById("syncModal").classList.remove("open");
+    });
+
+    document.getElementById("syncModal").addEventListener("click", (e) => {
+      if (e.target.id === "syncModal") document.getElementById("syncModal").classList.remove("open");
+    });
+
+    document.getElementById("syncForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cfg = {
+        owner: document.getElementById("ghOwner").value.trim(),
+        repo: document.getElementById("ghRepo").value.trim(),
+        branch: document.getElementById("ghBranch").value.trim() || "main",
+        token: document.getElementById("ghToken").value.trim()
+      };
+      localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
+      document.getElementById("syncModal").classList.remove("open");
+      await syncPullFromGitHub(false);
+    });
+
+    document.getElementById("disconnectGhBtn").addEventListener("click", () => {
+      localStorage.removeItem(GH_CONFIG_KEY);
+      document.getElementById("syncModal").classList.remove("open");
+      setSyncBadge("", "Локальный режим (нажмите для настройки команды)");
+      showToast("Синхронизация отключена");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeEditModal();
+        document.getElementById("syncModal").classList.remove("open");
+      }
+    });
+
+    // =========================================================================
+    // ЗАПУСК ПРИЛОЖЕНИЯ
+    // =========================================================================
+    (function init() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            items = parsed;
+          }
+        }
+      } catch (e) {}
+
+      if (items.length === 0) {
+        items = DEFAULT_ITEMS;
+        saveLocal();
+      }
+
+      render();
+      syncPullFromGitHub(true);
+    })();
   </script>
 </body>
 </html>
